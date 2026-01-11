@@ -1,0 +1,3122 @@
+Q: What is a stack?
+A: A Stack is a linear data structure that follows a particular order in which the operations are performed. The order may be LIFO(Last In First Out) or FILO(First In Last Out).
+let's walk through it with a real world example
+Imagine a CD/DVD stand we stack CDs on top one by one and when we remove it we have to first remove the CD at top which was put there at last. And the Last CD will be removed  after all CDs above it are removed .This explains the LIFO principle.
+For more information, you can refer to the following link:
+ https://www.geeksforgeeks.org/dsa/stack-data-structure/
+
+---
+Q:What are the applications of stack?
+A:Following are the applications of stack:
+1.Evaluation of Expressions: Stacks are used to evaluate expressions in postfix notation
+2.Finding next/previous greatest/smallest element
+3.Function calls: Stacks are used to keep track of the return addresses of function calls, allowing the program to return to the correct location after a function has finished executing
+4.Memory management: Stacks are used to allocate and manage memory in some operating systems and programming languages
+5.Recursion: Stacks are used to store the local variables and return addresses of recursive function calls, allowing the program to keep track of the current state of the recursion.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/applications-advantages-and-disadvantages-of-stack/
+
+---
+Q:What is LIFO principle?
+A:The LIFO principle means that the last element added to a stack is the first one to be removed.
+New elements are always pushed on top.
+Removal (pop) also happens only from the top.
+This ensures a strict order: last in → first out
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/lifo-last-in-first-out-approach-in-programming/
+
+---
+Q:What are common operations of stack?
+A:Following are some standard operations performed on stack:
+	1.push() to insert an element into the stack.
+	2.pop() to remove an element from the stack.
+	3.top() Returns the top element of the stack.
+	4.isEmpty() returns true if stack is empty else false.
+	5.size() returns the size of the stack.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/stack-data-structure/
+
+---
+Q:What are the advantages of stack?
+A:Here, are some advantages of stack:
+	1.Simplicity: Stacks are a simple and easy-to-understand data structure, making them suitable for a wide range of applications.
+    	2.Efficiency: Push and pop operations on a stack can be performed in constant time (O(1)), providing efficient access to data.
+    	3.Last-in, First-out (LIFO): Stacks follow the LIFO principle, ensuring that the last element added to the stack is the first one removed. This behavior is useful in many 	scenarios, such as function calls and expression evaluation.
+    	4.Limited memory usage: Stacks only need to store the elements that have been pushed onto them, making them memory-efficient compared to other data structures.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/applications-advantages-and-disadvantages-of-stack/
+
+---
+Q:What are the disadvantages of stack?
+A:Here, are some disadvantages of Stacks:
+
+   1. Limited access: Elements in a stack can only be accessed from the top, making it difficult to retrieve or modify elements in the 	middle of the stack.
+   2. Potential for overflow: If more elements are pushed onto a stack than it can hold, an overflow error will occur, resulting in a loss of data.
+   3. Not suitable for random access: Stacks do not allow for random access to elements, making them unsuitable for applications where 	elements need to be accessed in a specific order.
+   4. Limited capacity: Stacks have a fixed capacity, which can be a limitation if the number of elements that need to be stored is unknown or highly variable
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/applications-advantages-and-disadvantages-of-stack/
+
+---
+Q:Time complexity of push and pop operation?
+A:The time complexity of push and pop operation is O(1).
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/time-and-space-complexity-analysis-of-stack-operations/
+
+---
+Q:How can stack be implemented?
+A:Stack can be implemented by the following ways:
+	1.Using Array
+	2.Using Linked List
+	3.Using Queue
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/stack-data-structure/
+
+---
+Q:Stack using Array
+A:Here is implementation of stack using array in C
+Libraries included : stdio.h - standard input output header file
+		     stdlib.h- standard library for malloc/free 
+		     limits.h - contains INT_MIN,INT_MAX
+Approach:
+	Make a structure for stack which will contain the pointer to array,size and top;
+	function create_stack will allocate memory 
+	function like full_stack and empty_stack return if the stack is full or empty 
+		
+CODE:
+#include<stdio.h>
+#include<stdlib.h>
+#include<limits.h>
+// Structure for stack
+struct stack{
+    int *arr;
+    int size;
+    int top;
+};
+// to dynamically allocate memory for the stack
+struct stack * create_stack(int size){
+    struct stack* temp=(struct stack*)malloc(sizeof(struct stack));
+    temp->arr=(int*)malloc(sizeof(int)*size);
+    temp->size=size;
+    temp->top=-1;
+    return temp;
+}
+// function to check is the stack is full
+int is_full(struct stack* s){
+    return(s->top==s->size-1);
+}
+// function to check if the stack is empty
+int is_empty(struct stack *s){
+    return(s->top==-1);
+}
+// to insert (push) element in stack
+void push(struct stack *s,int val){
+    if(is_full(s)){
+        printf("Overflow\n");
+        return;
+    }
+    s->top++;
+    s->arr[s->top]=val;
+}
+// to pop element
+int pop(struct stack *s){
+    if(is_empty(s)){
+        printf("Underflow\n");
+        return;
+        return INT_MIN;
+    }
+   printf("Popped %d \n",s->arr[s->top]);
+    int k=s->arr[s->top];
+    s->top--;
+    return k;
+}
+int top(struct stack *s){
+    if(is_empty(s)){
+        printf("Underflow\n");
+        return INT_MIN;
+    }
+    return s->arr[s->top];
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/implement-stack-using-array/
+
+---
+Q:Stack using Linked List
+A: Here is implementation of stack using Linked List
+Libraries included : stdio.h - standard input output header file
+		     stdlib.h- standard library for malloc/free 
+		     limits.h - contains INT_MIN,INT_MAX
+CODE:
+#include<stdio.h>
+#include<stdlib.h>
+#include<limits.h>
+
+struct stack{
+    int data;
+    struct stack* next;
+};
+struct stack* create(int val){
+    struct stack* temp=(struct stack*)malloc(sizeof(struct stack));
+    temp->data=val;
+    temp->next=NULL;
+    return temp;
+}
+void push(struct stack** head,int val){
+    struct stack* temp=create(val);
+        temp->next=*head; 
+        *head=temp;
+        printf("Pushed %d\n",val);
+}
+void pop(struct stack**head){
+    if(!*head){
+        printf("Underflow ");
+        return;
+    }
+    printf("Popped %d\n",(*head)->data);
+    struct stack*temp;
+    temp=*head;
+    *head=(*head)->next;
+    free(temp);
+}
+int top(struct stack** head){
+    if(!*head){
+        printf("Underflow ");
+            return INT_MIN;
+    }
+    return (*head)->data;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/implement-a-stack-using-singly-linked-list/
+
+---
+Q:Stack using queue?
+A: Here is the implementation of stack using Queue
+CODE:
+typedef struct {
+    Queue q;
+} Stack;
+
+void initStack(Stack *s) {
+    initQueue(&s->q);
+}
+
+void push(Stack *s, int value) {
+    int i, n = s->q.size;
+
+    enqueue(&s->q, value);
+
+    // Rotate all elements except the last pushed one
+    for (i = 0; i < n; i++) {
+        enqueue(&s->q, dequeue(&s->q));
+    }
+}
+
+int pop(Stack *s) {
+    if (isEmptyQueue(&s->q)) {
+        printf("Stack Underflow!\n");
+        return -1;
+    }
+    return dequeue(&s->q);
+}
+
+int top(Stack *s) {
+    if (isEmptyQueue(&s->q)) {
+        printf("Stack is Empty!\n");
+        return -1;
+    }
+    return front(&s->q);
+}
+
+int isEmpty(Stack *s) {
+    return isEmptyQueue(&s->q);
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/implement-stack-using-queue/
+
+---
+Q:What is Call stack?
+A:When a program runs:
+
+Each function call creates an activation record (stack frame).
+
+When the function returns, that frame is popped.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/c/function-call-stack-in-c/
+
+---
+
+Q:What is a graph?.
+A:Graph Data Structure is a non-linear data structure consisting of vertices and edges. It is useful in fields such as social network analysis, recommendation systems, and computer networks. In the field of sports data science, graph data structure can be used to analyze and understand the dynamics of team performance and player interactions on the field.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/graph-data-structure-and-algorithms/
+
+---
+Q:What is a non-linear data structure?
+A:The data structures which cannot be accessed sequentially are called non-linear data structures.
+example of non-linear data structures are trees, graphs.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/difference-between-linear-and-non-linear-data-structures/
+
+---
+Q:What are the components of graphs?
+A:    Vertices: Vertices are the fundamental units of the graph. Sometimes, vertices are also known as vertex or nodes.
+      Edges: Edges are drawn or used to connect two nodes of the graph. It can be ordered pair of nodes in a directed graph. Edges can connect any two nodes in any possible way. There are 	no rules. Sometimes, edges are also known as arcs. Every edge can be labelled/unlabelled.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/introduction-to-graphs-data-structure-and-algorithm-tutorials/
+
+---
+Q:What are the types of graphs?
+A:Here,are the types of graphs:
+1. Null Graph
+A graph is known as a null graph if there are no edges in the graph.
+2. Trivial Graph
+Graph having only a single vertex, it is also the smallest graph possible.
+3. Undirected Graph
+A graph in which edges do not have any direction. That is the nodes are unordered pairs in the definition of every edge.
+4.Directed Graph
+A graph in which edge has direction. That is the nodes are ordered pairs in the definition of every edge.
+5.Connected Graph
+The graph in which from one node we can visit any other node in the graph is known as a connected graph.
+6. Disconnected Graph
+The graph in which at least one node is not reachable from a node is known as a disconnected graph.
+7.Cycle Graph
+The graph in which the graph is a cycle in itself, the minimum value of degree of each vertex is 2.
+8.Cyclic graph
+A graph containing at least one cycle is known as a Cyclic graph.
+9. Weighted Graph
+A graph in which the edges are already specified with suitable weight is known as a weighted graph. 
+Weighted graphs can be further classified as directed weighted graphs and undirected weighted graphs.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/graph-types-and-applications/
+
+---
+Q:How can we represent a graph?
+A:There are multiple ways to store a graph: The following are the most common representations.
+Adjacency Matrix-In this method, the graph is stored in the form of the 2D matrix where rows and columns denote vertices. Each entry in the matrix represents the weight of the edge between those vertices.
+
+Adjacency List-This graph is represented as a collection of linked lists. There is an array of pointer which points to the edges connected to that vertex. 
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/graph-and-its-representations/
+
+---
+Q:What is an adjacency matrix?
+A:Adjacency Matrix-In this method, the graph is stored in the form of the 2D matrix where rows and columns denote vertices. Each entry in the matrix represents the weight of the edge between those vertices.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/adjacency-matrix/
+
+---
+Q:What is an Adjacency List?
+A:Adjacency List-This graph is represented as a collection of linked lists. There is an array of pointer which points to the edges connected to that vertex.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/adjacency-list-meaning-definition-in-dsa/
+
+---
+Q:What are the advantages of graph?
+A:Here ae some advantages of graph
+1.Representing complex data: Graphs are effective tools for representing complex data, especially when the relationships between the data points are not straightforward. They can help to uncover patterns, trends, and insights that may be difficult to see using other methods.
+
+2.Efficient data processing: Graphs can be processed efficiently using graph algorithms, which are specifically designed to work with graph data structures. This makes it possible to perform complex operations on large datasets quickly and effectively.
+
+3.Network analysis: Graphs are commonly used in network analysis to study relationships between individuals or organizations, as well as to identify important nodes and edges in a network. This is useful in a variety of fields, including social sciences, business, and marketing.
+
+4.Pathfinding: Graphs can be used to find the shortest path between two points, which is a common problem in computer science, logistics, and transportation planning.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/applications-advantages-and-disadvantages-of-graph/
+
+---
+Q:What are the disadvantage of graphs?
+A:Here, are some disadvantages of graphs
+1.Limited representation: Graphs can only represent relationships between objects, and not their properties or attributes. This means that in order to fully understand the data, it may be necessary to supplement the graph with additional information.
+
+2.Difficulty in interpretation: Graphs can be difficult to interpret, especially if they are large or complex. This can make it challenging to extract meaningful insights from the data, and may require advanced analytical techniques or domain expertise.
+
+3.Scalability issues: As the number of nodes and edges in a graph increases, the processing time and memory required to analyze it also increases. This can make it difficult to work with large or complex graphs.
+
+4.Data quality issues: Graphs are only as good as the data they are based on, and if the data is incomplete, inconsistent, or inaccurate, the graph may not accurately reflect the relationships between objects
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/applications-advantages-and-disadvantages-of-graph/
+
+---
+Q: What is searching?  
+A: Searching is the process of finding a particular element in a list or an array.  
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/searching-algorithms/
+
+---
+
+Q: What is linear search?  
+A: Linear search is a simple searching technique that checks each element of the list one by one until the desired element is found.  
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/linear-search/
+
+---
+
+Q: What is binary search?  
+A: Binary search is a fast searching algorithm that works only on sorted arrays by repeatedly dividing the search interval in half.  
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/binary-search/
+
+---
+
+Q: What is the difference between linear search and binary search?  
+A: Linear search checks each element one by one, while binary search divides the array into halves and works only on sorted data.  
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/linear-search-vs-binary-search/
+
+---
+
+Q: What is the time complexity of linear search?  
+A: The time complexity of linear search is O(n), where n is the number of elements.  
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/linear-search/
+
+---
+
+Q: What is the time complexity of binary search?  
+A: The time complexity of binary search is O(log n), where n is the number of elements in the sorted array.  
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/binary-search/
+
+---
+
+Q: What is the best case of linear search?  
+A: The best case occurs when the element is found at the first position.  
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/linear-search/
+
+---
+
+Q: What is the worst case of linear search?  
+A: The worst case occurs when the element is not found or found at the last position.  
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/linear-search/
+
+---
+
+Q: What is the best case of binary search?  
+A: The best case occurs when the middle element is the target element.  
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/binary-search/
+
+
+---
+
+Q: What is the worst case of binary search?  
+A: The worst case occurs when the element is not found even after all divisions of the array are checked.  
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/binary-search/
+
+---
+
+Q: Can binary search work on an unsorted array?  
+A: No, binary search only works on sorted arrays.  
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/binary-search/
+
+---
+
+Q: What are the advantages of binary search over linear search?  
+A: Binary search is faster and more efficient than linear search, especially for large sorted datasets.  
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/linear-search-vs-binary-search/
+
+---
+
+Q: What are the disadvantages of binary search?  
+A: Binary search requires the data to be sorted, which adds an extra preprocessing step.  
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/linear-search-vs-binary-search/
+
+---
+
+Q: What is interpolation search?  
+A: Interpolation search is an improved variant of binary search that works on uniformly distributed data by estimating the probable position of the element.  
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/interpolation-search/
+---
+
+Q: What is exponential search?  
+A: Exponential search is a searching algorithm that first finds a range where the target element lies, and then performs binary search within that range.  
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/exponential-search/
+
+---
+Q: Write a C program for linear search.
+A:
+#include <stdio.h>
+
+int main() {
+    int n, i, key, found = 0;
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+    int arr[n];
+    
+    printf("Enter %d elements: ", n);
+    for(i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+    
+    printf("Enter element to search: ");
+    scanf("%d", &key);
+    
+    for(i = 0; i < n; i++) {
+        if(arr[i] == key) {
+            printf("%d found at position %d\n", key, i+1);
+            found = 1;
+            break;
+        }
+    }
+    
+    if(!found) {
+        printf("%d not found in the array\n", key);
+    }
+    
+    return 0;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/c/c-c-program-for-linear-search/
+
+---
+Q: Write a C program for binary search.
+A:
+#include <stdio.h>
+
+int main() {
+    int n, i, key, low, high, mid, found = 0;
+    printf("Enter number of elements (sorted array): ");
+    scanf("%d", &n);
+    int arr[n];
+    
+    printf("Enter %d elements in sorted order: ", n);
+    for(i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+    
+    printf("Enter element to search: ");
+    scanf("%d", &key);
+    
+    low = 0;
+    high = n - 1;
+    
+    while(low <= high) {
+        mid = (low + high) / 2;
+        if(arr[mid] == key) {
+            printf("%d found at position %d\n", key, mid + 1);
+            found = 1;
+            break;
+        } else if(arr[mid] < key) {
+            low = mid + 1;
+        } else {
+            high = mid - 1;
+        }
+    }
+    
+    if(!found) {
+        printf("%d not found in the array\n", key);
+    }
+    
+    return 0;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/binary-search/
+
+---
+Q: What is sorting?
+A: Sorting is the process of arranging data in a particular order, typically ascending or descending. It helps in organizing data to make searching and analysis faster and easier.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/sorting-algorithms/
+
+---
+
+Q: Why is sorting important in data structures?
+A: Sorting is important because it improves the efficiency of searching, enables easier data analysis, and simplifies algorithms like binary search, which require sorted data.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/sorting-algorithms/
+
+---
+
+Q: What are the types of sorting techniques?
+A: The main types of sorting techniques are:
+1. Bubble Sort
+2. Selection Sort
+3. Insertion Sort
+4. Merge Sort
+5. Quick Sort
+6. Heap Sort
+7. Radix Sort
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/sorting-algorithms/
+
+---
+
+Q: What is Bubble Sort?
+A: Bubble Sort is a simple comparison-based algorithm where each pair of adjacent elements is compared, and they are swapped if they are in the wrong order. This process is repeated until the list is sorted.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/bubble-sort-algorithm/
+
+---
+
+Q: What is the time complexity of Bubble Sort?
+A: The time complexity of Bubble Sort is O(n²) in the worst and average cases, and O(n) in the best case when the array is already sorted.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/bubble-sort-algorithm/
+
+---
+
+Q: What is Selection Sort?
+A: Selection Sort repeatedly selects the smallest (or largest) element from the unsorted portion of the array and places it at the beginning of the sorted portion.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/selection-sort-algorithm-2/
+
+---
+
+Q: What is Insertion Sort?
+A: Insertion Sort builds the final sorted array one element at a time. Each new element is compared with those already sorted and inserted into its correct position.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/insertion-sort-algorithm/
+
+---
+
+Q: What is Merge Sort?
+A: Merge Sort is a divide and conquer algorithm that divides the array into halves, recursively sorts them, and then merges the sorted halves into a single sorted array.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/merge-sort/
+
+---
+
+Q: What is Quick Sort?
+A: Quick Sort is a divide and conquer algorithm that picks a pivot element and partitions the array around it such that elements smaller than the pivot go to one side and larger ones to the other. It then recursively sorts the subarrays.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/quick-sort-algorithm/
+
+---
+
+Q: What is Heap Sort?
+A: Heap Sort uses a binary heap data structure. It first builds a heap and then repeatedly extracts the maximum element (for max heap) or minimum element (for min heap) to get a sorted list.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/heap-sort/
+
+---
+
+Q: Which sorting algorithm is the fastest?
+A: Quick Sort is generally considered one of the fastest sorting algorithms for large datasets due to its average time complexity of O(n log n) and in-place sorting.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/quick-sort-algorithm/
+
+---
+
+Q: What are the stable sorting algorithms?
+A: A stable sorting algorithm maintains the relative order of records with equal keys. Examples include Bubble Sort, Insertion Sort, Merge Sort, and Counting Sort.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/stable-and-unstable-sorting-algorithms/
+
+---
+
+Q: What is the difference between internal and external sorting?
+A: Internal sorting occurs when all the data fits into the main memory. External sorting is used when data is too large to fit in memory and requires external storage like a hard disk.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/introduction-to-sorting-algorithm/
+
+---
+
+Q: What is the best sorting algorithm for small datasets?
+A: For small datasets, Insertion Sort and Selection Sort are preferred due to their simplicity and low overhead.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/sorting-algorithms/
+
+---
+
+Q: What is the best sorting algorithm for large datasets?
+A: For large datasets, Merge Sort and Quick Sort are preferred because of their efficiency and average time complexity of O(n log n).
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/sorting-algorithms/
+
+---
+
+Q: What is the difference between Bubble Sort and Selection Sort?
+A: Bubble Sort repeatedly swaps adjacent elements to move the largest to the end, while Selection Sort selects the smallest element and places it in its correct position each pass.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/selection-sort-vs-bubble-sort/
+
+---
+
+Q: What is time complexity of Merge Sort and Quick Sort?
+A: Both Merge Sort and Quick Sort have an average time complexity of O(n log n). However, Quick Sort may degrade to O(n²) in the worst case if the pivot is poorly chosen.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/quick-sort-vs-merge-sort/
+
+---
+
+Q: What is the space complexity of Merge Sort?
+A: The space complexity of Merge Sort is O(n) because it requires temporary arrays for merging.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/time-and-space-complexity-analysis-of-merge-sort/
+
+---
+
+Q: What is the space complexity of Quick Sort?
+A: The space complexity of Quick Sort is O(log n) due to the recursion stack.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/time-and-space-complexity-analysis-of-quick-sort/
+
+---
+
+Q: What is stable vs unstable sorting?
+A: A stable sort preserves the relative order of equal elements, while an unstable sort may change their order.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/stable-and-unstable-sorting-algorithms/
+
+---
+
+Q: Give real-world examples of sorting.
+A: Sorting is used in real-world applications like:
+- Arranging names alphabetically in contact lists
+- Sorting products by price in e-commerce websites
+- Ordering exam marks from highest to lowest
+- Ranking search results by relevance
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/what-is-a-real-life-example-of-sorting/
+
+---
+
+Q: What is the time complexity of Bubble Sort?
+A: The time complexity is O(n²) in average and worst cases, and O(n) in the best case (when the array is already sorted).
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/bubble-sort-algorithm/
+
+---
+
+Q: Write a C program for Selection Sort.
+A:
+#include <stdio.h>
+void selectionSort(int arr[], int n) {
+    for(int i = 0; i < n - 1; i++) {
+        int min = i;
+        for(int j = i + 1; j < n; j++)
+            if(arr[j] < arr[min])
+                min = j;
+        int temp = arr[min];
+        arr[min] = arr[i];
+        arr[i] = temp;
+    }
+}
+int main() {
+    int arr[] = {64, 25, 12, 22, 11};
+    int n = 5;
+    selectionSort(arr, n);
+    printf("Sorted array: ");
+    for(int i = 0; i < n; i++)
+        printf("%d ", arr[i]);
+    return 0;
+}
+Output: 11 12 22 25 64
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/selection-sort-algorithm-2/
+
+---
+
+Q: Write a C program for Insertion Sort.
+A:
+#include <stdio.h>
+void insertionSort(int arr[], int n) {
+    for(int i = 1; i < n; i++) {
+        int key = arr[i];
+        int j = i - 1;
+        while(j >= 0 && arr[j] > key) {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+        arr[j + 1] = key;
+    }
+}
+int main() {
+    int arr[] = {12, 11, 13, 5, 6};
+    int n = 5;
+    insertionSort(arr, n);
+    printf("Sorted array: ");
+    for(int i = 0; i < n; i++)
+        printf("%d ", arr[i]);
+    return 0;
+}
+Output: 5 6 11 12 13
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/insertion-sort-algorithm/
+
+---
+
+Q: Write a C program for Merge Sort.
+A:
+#include <stdio.h>
+void merge(int arr[], int l, int m, int r) {
+    int n1 = m - l + 1;
+    int n2 = r - m;
+    int L[n1], R[n2];
+    for(int i = 0; i < n1; i++) L[i] = arr[l + i];
+    for(int j = 0; j < n2; j++) R[j] = arr[m + 1 + j];
+    int i = 0, j = 0, k = l;
+    while(i < n1 && j < n2) {
+        if(L[i] <= R[j]) arr[k++] = L[i++];
+        else arr[k++] = R[j++];
+    }
+    while(i < n1) arr[k++] = L[i++];
+    while(j < n2) arr[k++] = R[j++];
+}
+void mergeSort(int arr[], int l, int r) {
+    if(l < r) {
+        int m = l + (r - l) / 2;
+        mergeSort(arr, l, m);
+        mergeSort(arr, m + 1, r);
+        merge(arr, l, m, r);
+    }
+}
+int main() {
+    int arr[] = {12, 11, 13, 5, 6, 7};
+    int n = 6;
+    mergeSort(arr, 0, n - 1);
+    printf("Sorted array: ");
+    for(int i = 0; i < n; i++)
+        printf("%d ", arr[i]);
+    return 0;
+}
+Output: 5 6 7 11 12 13
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/merge-sort/
+
+---
+
+Q: Write a C program for Quick Sort.
+A:
+#include <stdio.h>
+void swap(int *a, int *b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+int partition(int arr[], int low, int high) {
+    int pivot = arr[high];
+    int i = low - 1;
+    for(int j = low; j < high; j++) {
+        if(arr[j] < pivot) {
+            i++;
+            swap(&arr[i], &arr[j]);
+        }
+    }
+    swap(&arr[i + 1], &arr[high]);
+    return i + 1;
+}
+void quickSort(int arr[], int low, int high) {
+    if(low < high) {
+        int pi = partition(arr, low, high);
+        quickSort(arr, low, pi - 1);
+        quickSort(arr, pi + 1, high);
+    }
+}
+int main() {
+    int arr[] = {10, 7, 8, 9, 1, 5};
+    int n = 6;
+    quickSort(arr, 0, n - 1);
+    printf("Sorted array: ");
+    for(int i = 0; i < n; i++)
+        printf("%d ", arr[i]);
+    return 0;
+}
+Output: 1 5 7 8 9 10
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/quick-sort-algorithm/
+
+---
+
+Q: Write a C program for Heap Sort.
+A:
+#include <stdio.h>
+void heapify(int arr[], int n, int i) {
+    int largest = i;
+    int l = 2*i + 1;
+    int r = 2*i + 2;
+    if(l < n && arr[l] > arr[largest])
+        largest = l;
+    if(r < n && arr[r] > arr[largest])
+        largest = r;
+    if(largest != i) {
+        int temp = arr[i];
+        arr[i] = arr[largest];
+        arr[largest] = temp;
+        heapify(arr, n, largest);
+    }
+}
+void heapSort(int arr[], int n) {
+    for(int i = n / 2 - 1; i >= 0; i--)
+        heapify(arr, n, i);
+    for(int i = n - 1; i > 0; i--) {
+        int temp = arr[0];
+        arr[0] = arr[i];
+        arr[i] = temp;
+        heapify(arr, i, 0);
+    }
+}
+int main() {
+    int arr[] = {12, 11, 13, 5, 6, 7};
+    int n = 6;
+    heapSort(arr, n);
+    printf("Sorted array: ");
+    for(int i = 0; i < n; i++)
+        printf("%d ", arr[i]);
+    return 0;
+}
+Output: 5 6 7 11 12 13
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/heap-sort/
+
+---
+Q: What is a Binary Tree?
+A: A Binary Tree is a hierarchical data structure in which each node has 
+children — mainly a left child and a right child.
+CODE:
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node* left;
+    struct Node* right;
+};
+
+struct Node* newNode(int data) {
+    struct Node* node = (struct Node*)malloc(sizeof(struct Node));
+    node->data = data;
+    node->left = node->right = NULL;
+    return node;
+}
+
+int main() {
+    struct Node* root = newNode(1);
+    root->left = newNode(2);
+    root->right = newNode(3);
+    printf("Root Node: %d", root->data);
+    return 0;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/binary-tree-data-structure/
+
+---
+Q: What is a Binary Search Tree (BST)?
+A: A Binary Search Tree is a binary tree with the property that for each node, 
+all elements in its left subtree are smaller, and all elements in its right subtree are larger. 
+This structure allows efficient searching, insertion, and deletion.
+CODE:
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node* left;
+    struct Node* right;
+};
+
+struct Node* createNode(int data) {
+    struct Node* node = (struct Node*)malloc(sizeof(struct Node));
+    node->data = data;
+    node->left = node->right = NULL;
+    return node;
+}
+
+struct Node* insert(struct Node* root, int data) {
+    if (root == NULL)
+        return createNode(data);
+    if (data < root->data)
+        root->left = insert(root->left, data);
+    else if (data > root->data)
+        root->right = insert(root->right, data);
+    return root;
+}
+
+void inorder(struct Node* root) {
+    if (root != NULL) {
+        inorder(root->left);
+        printf("%d ", root->data);
+        inorder(root->right);
+    }
+}
+
+int main() {
+    struct Node* root = NULL;
+    root = insert(root, 50);
+    insert(root, 30);
+    insert(root, 70);
+    insert(root, 20);
+    insert(root, 40);
+    insert(root, 60);
+    insert(root, 80);
+    printf("Inorder Traversal: ");
+    inorder(root);
+    return 0;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/binary-search-tree-data-structure/
+
+---
+Q: What are the different Tree Traversal methods?
+A: Tree traversal refers to visiting all nodes of a tree systematically. 
+The main traversal methods are:
+1. Inorder (Left, Root, Right)
+2. Preorder (Root, Left, Right)
+3. Postorder (Left, Right, Root)
+CODE:
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node* left;
+    struct Node* right;
+};
+
+struct Node* newNode(int data) {
+    struct Node* node = (struct Node*)malloc(sizeof(struct Node));
+    node->data = data;
+    node->left = node->right = NULL;
+    return node;
+}
+
+void inorder(struct Node* root) {
+    if (root != NULL) {
+        inorder(root->left);
+        printf("%d ", root->data);
+        inorder(root->right);
+    }
+}
+
+void preorder(struct Node* root) {
+    if (root != NULL) {
+        printf("%d ", root->data);
+        preorder(root->left);
+        preorder(root->right);
+    }
+}
+
+void postorder(struct Node* root) {
+    if (root != NULL) {
+        postorder(root->left);
+        postorder(root->right);
+        printf("%d ", root->data);
+    }
+}
+
+int main() {
+    struct Node* root = newNode(1);
+    root->left = newNode(2);
+    root->right = newNode(3);
+    root->left->left = newNode(4);
+    root->left->right = newNode(5);
+
+    printf("Inorder: ");
+    inorder(root);
+    printf("\nPreorder: ");
+    preorder(root);
+    printf("\nPostorder: ");
+    postorder(root);
+    return 0;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/tree-traversals-inorder-preorder-and-postorder/
+
+---
+Q: How can you find the height of a Binary Tree?
+A: The height of a binary tree is the number of edges on the longest path from the root to a leaf node. 
+It can be found recursively by taking the maximum height of left and right subtrees plus one.
+CODE:
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node* left;
+    struct Node* right;
+};
+
+struct Node* newNode(int data) {
+    struct Node* node = (struct Node*)malloc(sizeof(struct Node));
+    node->data = data;
+    node->left = node->right = NULL;
+    return node;
+}
+
+int height(struct Node* root) {
+    if (root == NULL)
+        return 0;
+    int leftHeight = height(root->left);
+    int rightHeight = height(root->right);
+    return (leftHeight > rightHeight ? leftHeight : rightHeight) + 1;
+}
+
+int main() {
+    struct Node* root = newNode(1);
+    root->left = newNode(2);
+    root->right = newNode(3);
+    root->left->left = newNode(4);
+    root->left->right = newNode(5);
+    printf("Height of tree: %d", height(root));
+    return 0;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/find-the-maximum-depth-or-height-of-a-tree/
+
+---
+Q: What is a Balanced Binary Tree?
+A: A Balanced Binary Tree is a binary tree where the height of the left and right subtrees of every node differ by at most one. 
+Balanced trees improve search, insertion, and deletion performance.
+CODE:
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node* left;
+    struct Node* right;
+};
+
+int height(struct Node* node) {
+    if (node == NULL)
+        return 0;
+    int lh = height(node->left);
+    int rh = height(node->right);
+    return (lh > rh ? lh : rh) + 1;
+}
+
+int isBalanced(struct Node* node) {
+    if (node == NULL)
+        return 1;
+    int lh = height(node->left);
+    int rh = height(node->right);
+    if (abs(lh - rh) <= 1 && isBalanced(node->left) && isBalanced(node->right))
+        return 1;
+    return 0;
+}
+
+int main() {
+    struct Node n1 = {1, NULL, NULL};
+    struct Node n2 = {2, NULL, NULL};
+    struct Node n3 = {3, &n1, &n2};
+    printf("Is balanced: %s", isBalanced(&n3) ? "Yes" : "No");
+    return 0;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/balanced-binary-tree/
+
+---
+Q: What is an AVL Tree?
+A: An AVL Tree is a self-balancing binary search tree where the difference between
+the heights of left and right subtrees (the balance factor) of any node is at most one.
+It maintains O(log n) time for insertion, deletion, and searching.
+CODE:
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node* left;
+    struct Node* right;
+    int height;
+};
+
+int max(int a, int b) { return (a > b) ? a : b; }
+
+int height(struct Node* n) {
+    if (n == NULL) return 0;
+    return n->height;
+}
+
+struct Node* newNode(int data) {
+    struct Node* node = (struct Node*)malloc(sizeof(struct Node));
+    node->data = data;
+    node->left = node->right = NULL;
+    node->height = 1;
+    return node;
+}
+
+int getBalance(struct Node* n) {
+    if (n == NULL) return 0;
+    return height(n->left) - height(n->right);
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/introduction-to-avl-tree/
+
+---
+Q: What is a Binary Tree Level Order Traversal?
+A: Level Order Traversal visits nodes level by level from top to bottom, left to right.
+It can be implemented using a queue to store nodes at each level.
+CODE:
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node* left;
+    struct Node* right;
+};
+
+struct Node* newNode(int data) {
+    struct Node* node = (struct Node*)malloc(sizeof(struct Node));
+    node->data = data;
+    node->left = node->right = NULL;
+    return node;
+}
+
+void levelOrder(struct Node* root) {
+    if (root == NULL) return;
+    struct Node* queue[100];
+    int front = 0, rear = 0;
+    queue[rear++] = root;
+
+    while (front < rear) {
+        struct Node* node = queue[front++];
+        printf("%d ", node->data);
+        if (node->left)
+            queue[rear++] = node->left;
+        if (node->right)
+            queue[rear++] = node->right;
+    }
+}
+
+int main() {
+    struct Node* root = newNode(1);
+    root->left = newNode(2);
+    root->right = newNode(3);
+    root->left->left = newNode(4);
+    root->left->right = newNode(5);
+    printf("Level Order Traversal: ");
+    levelOrder(root);
+    return 0;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/level-order-tree-traversal/
+
+---
+Q: What is a Queue?
+A: A Queue is a linear data structure that follows the FIFO (First In First Out) principle.
+It means the element inserted first will be removed first.
+Common examples include ticket lines or printer queues.
+
+CODE:
+
+#include <stdio.h>
+#define MAX 5
+
+int queue[MAX];
+int front = -1, rear = -1;
+
+void enqueue(int x) {
+    if (rear == MAX - 1)
+        printf("Queue Overflow\n");
+    else {
+        if (front == -1)
+            front = 0;
+        rear++;
+        queue[rear] = x;
+        printf("%d inserted into queue\n", x);
+    }
+}
+
+void dequeue() {
+    if (front == -1 || front > rear)
+        printf("Queue Underflow\n");
+    else {
+        printf("%d deleted from queue\n", queue[front]);
+        front++;
+    }
+}
+
+void display() {
+    if (front == -1)
+        printf("Queue is empty\n");
+    else {
+        printf("Queue elements: ");
+        for (int i = front; i <= rear; i++)
+            printf("%d ", queue[i]);
+        printf("\n");
+    }
+}
+
+int main() {
+    enqueue(10);
+    enqueue(20);
+    enqueue(30);
+    display();
+    dequeue();
+    display();
+    return 0;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/queue-data-structure/
+
+---
+Q: What are the basic operations on a Queue?
+A: The main operations are:
+
+Enqueue – Add an element to the rear.
+
+Dequeue – Remove an element from the front.
+
+Peek – Get the front element without removing it.
+
+isEmpty – Check if the queue is empty.
+
+isFull – Check if the queue is full.
+
+CODE:
+
+int isEmpty() {
+    return (front == -1 || front > rear);
+}
+
+int isFull() {
+    return (rear == MAX - 1);
+}
+
+int peek() {
+    if (isEmpty()) {
+        printf("Queue is empty\n");
+        return -1;
+    } else
+        return queue[front];
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/basic-operations-for-queue-in-data-structure/
+
+---
+Q: What is a Circular Queue?
+A: A Circular Queue connects the rear to the front to reuse empty space.
+When the rear reaches the end of the array, it wraps around to the start if space is available.
+
+CODE:
+
+#include <stdio.h>
+#define MAX 5
+
+int queue[MAX];
+int front = -1, rear = -1;
+
+void enqueue(int x) {
+    if ((rear + 1) % MAX == front)
+        printf("Queue Overflow\n");
+    else {
+        if (front == -1)
+            front = 0;
+        rear = (rear + 1) % MAX;
+        queue[rear] = x;
+        printf("%d inserted\n", x);
+    }
+}
+
+void dequeue() {
+    if (front == -1)
+        printf("Queue Underflow\n");
+    else {
+        printf("%d deleted\n", queue[front]);
+        if (front == rear)
+            front = rear = -1;
+        else
+            front = (front + 1) % MAX;
+    }
+}
+
+void display() {
+    if (front == -1)
+        printf("Queue is empty\n");
+    else {
+        int i = front;
+        printf("Queue elements: ");
+        while (1) {
+            printf("%d ", queue[i]);
+            if (i == rear)
+                break;
+            i = (i + 1) % MAX;
+        }
+        printf("\n");
+    }
+}
+
+int main() {
+    enqueue(10);
+    enqueue(20);
+    enqueue(30);
+    dequeue();
+    display();
+    return 0;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/introduction-to-circular-queue/
+
+---
+Q: What is a Priority Queue?
+A: A Priority Queue is a type of queue where each element has a priority.
+The element with the highest priority is removed first, regardless of the insertion order.
+
+CODE:
+
+#include <stdio.h>
+
+struct Item {
+    int data;
+    int priority;
+};
+
+struct Item pq[10];
+int size = 0;
+
+void enqueue(int data, int priority) {
+    pq[size].data = data;
+    pq[size].priority = priority;
+    size++;
+}
+
+void dequeue() {
+    if (size == 0) {
+        printf("Queue Underflow\n");
+        return;
+    }
+    int max = 0;
+    for (int i = 1; i < size; i++)
+        if (pq[i].priority > pq[max].priority)
+            max = i;
+    printf("Removed element: %d (priority %d)\n", pq[max].data, pq[max].priority);
+    for (int i = max; i < size - 1; i++)
+        pq[i] = pq[i + 1];
+    size--;
+}
+
+int main() {
+    enqueue(10, 2);
+    enqueue(20, 5);
+    enqueue(30, 1);
+    dequeue();
+    return 0;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/priority-queue-set-1-introduction/
+
+---
+Q: What is a Deque (Double-Ended Queue)?
+A: A Deque allows insertion and deletion from both ends — front and rear.
+It can work as both stack and queue.
+
+CODE:
+
+#include <stdio.h>
+#define MAX 5
+
+int deque[MAX];
+int front = -1, rear = -1;
+
+void insertFront(int x) {
+    if ((front == 0 && rear == MAX-1) || (front == rear + 1))
+        printf("Deque Overflow\n");
+    else {
+        if (front == -1)
+            front = rear = 0;
+        else if (front == 0)
+            front = MAX - 1;
+        else
+            front--;
+        deque[front] = x;
+    }
+}
+
+void insertRear(int x) {
+    if ((front == 0 && rear == MAX-1) || (front == rear + 1))
+        printf("Deque Overflow\n");
+    else {
+        if (front == -1)
+            front = rear = 0;
+        else if (rear == MAX - 1)
+            rear = 0;
+        else
+            rear++;
+        deque[rear] = x;
+    }
+}
+
+void deleteFront() {
+    if (front == -1)
+        printf("Deque Underflow\n");
+    else {
+        printf("Deleted: %d\n", deque[front]);
+        if (front == rear)
+            front = rear = -1;
+        else if (front == MAX - 1)
+            front = 0;
+        else
+            front++;
+    }
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/deque-set-1-introduction-applications/
+
+---
+Q: what is array? Explain array declaration and initialization. 
+A: Array is a collection of homogeneous elements stored in a contiguous memory location.
+Declaration: int a[20]; // an integer array of size 20
+             float b[10]; // a float array of size 10
+Initialization: 
+1. STATIC INITIALIZATION (Explicit Initialization at Declaration):
+
+i.) You initialize the array elements directly when you declare it.
+int arr[5] = {1, 2, 3, 4, 5};
+
+ii.) Zero Initialization-
+
+You can initialize the first element to zero, and the rest will automatically be zeroed out.
+int arr[5] = {0};  // all elements are 0
+
+iii.) Partial Initialization-
+
+If you initialize only some elements, the rest are set to zero.
+int arr[5] = {1, 2};  // arr[0] = 1, arr[1] = 2, arr[2..4] = 0
+
+iv.) Implicit Size Initialization-
+
+If you omit the size but provide the initializer list, the compiler counts the elements automatically.
+int arr[] = {10, 20, 30};  // size is 3
+
+2. NO INITIALIZATION:
+
+i.) If you declare an array without initialization in the local (non-static) scope, the contents are garbage values.
+int arr[5];  // values undefined ,i.e. garbage
+
+ii.) Static or Global Initialization-
+
+Arrays declared at the global or static level without explicit initialization are zero-initialized.
+static int arr[5];  // all elements zero-initialized
+
+3. DYNAMIC INITIALIZATION:
+
+Array elements are assigned values during program execution. Usually done using loops or input from the user.
+
+Example with a for loop:
+
+int arr[5];
+for (int i = 0; i < 5; i++) {
+    arr[i] = i * 2;
+}
+
+
+Example with user input:
+
+int arr[5];
+for (int i = 0; i < 5; i++) {
+    scanf("%d", &arr[i]);
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/c/c-arrays/
+
+---
+
+Q: What are the advantages and disadvantages of array?
+A: ADVANTAGES:
+
+1. Efficient Element Access (Random Access)
+Elements can be accessed directly using an index.
+Access time is O(1) – very fast.
+
+int arr[5] = {10, 20, 30, 40, 50};
+printf("%d", arr[2]); // Output: 30
+
+2. Memory Efficiency
+Arrays are stored in contiguous memory locations, reducing overhead.
+Makes it easier for the CPU to cache and access data quickly.
+
+3. Easy Iteration
+You can easily use loops to process array elements.
+
+for (int i = 0; i < 5; i++) {
+    printf("%d ", arr[i]);
+}
+
+4. Grouping of Similar Data
+
+Arrays allow you to store multiple values of the same data type in a single variable name.
+int scores[5];  // Store 5 integers
+
+5. Multidimensional Support
+
+You can define 2D arrays (matrices) and higher dimensions.
+int matrix[3][3];  // 3x3 matrix
+
+6. Code Simplification
+
+Arrays make it easier to manage multiple variables efficiently.
+Useful for sorting, searching, and mathematical operations.
+
+7. Compatibility with Pointers
+
+In C, arrays and pointers are closely related, allowing powerful features like:
+int *ptr = arr;  // Points to the first elementas array name denotes the base address of the array
+
+Though there are many advantages, there are some disadvantages too:
+1. Fixed Size
+Once you declare the size of an array, it cannot be changed at runtime.This can lead to wasted memory if the array is too large or insufficient space if it's too small
+
+2. Homogeneous Data Only
+Arrays can only store elements of the same data type.You can’t store a mix of int, char, float, etc., in a single array.
+
+3. Inefficient Insertion and Deletion
+Inserting or deleting elements (especially in the middle) requires shifting elements, which is time-consuming.Time complexity for insertion/deletion: O(n)
+
+4. No Built-in Bounds Checking
+
+Accessing elements outside the array’s bounds does not give an error — it leads to undefined behavior (bugs or crashes like segmentation fault).
+
+int arr[5];
+arr[10] = 50;  // No compile-time error, but unsafe
+
+5. Wasted Memory (for Static Arrays)
+If you overestimate the size needed, the extra space remains unused, wasting memory.
+
+6. No Dynamic Memory Allocation (by Default)
+Arrays declared like int arr[100]; are statically allocated.
+For dynamic resizing, you must use pointers with malloc() or realloc().
+
+7.Lack of Flexibility Compared to Other Data Structures
+More flexible data structures like linked lists are preferred for many dynamic scenarios.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/applications-advantages-and-disadvantages-of-array-data-structure/
+
+---
+
+Q: make a sort function to sort an array in ascending order
+A: void sort(int a[], int n)
+{
+int i,j,t;
+for(i=0;i<m-1;i++){
+for(j=i+1;j<n;j++){
+if(a[i]>a[j])
+{
+t = a[i];
+a[i] = a[j];
+a[j] = t;
+}
+}
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/sorting-algorithms/
+
+---
+
+Q: What is a 2D array? Explain 2D array's declaration and initialization. 
+A: A 2D array is used to store data in a matrix form. It has rows and columns, where each element is accessed using two indices.
+
+Declaration Syntax:
+data_type array_name[rows][columns];
+For example:
+int matrix[3][4];// It will have total 3*4 = 12 elements
+
+INITIALIZATION:
+1. Static Initialization
+
+int matrix[2][3] = {
+    {1, 2, 3},
+    {4, 5, 6}
+};
+
+Or in a single line:
+
+int matrix[2][3] = {1, 2, 3, 4, 5, 6};// C will fill the elements row by row.
+
+2. Partial Initialization
+If fewer values are provided, the remaining are set to 0:
+
+int matrix[2][3] = {
+    {1},
+    {4, 5}
+};
+
+This will result in:
+[1, 0, 0]
+[4, 5, 0]
+
+3. Runtime Initialization (User Input)
+
+int matrix[2][3];
+for (int i = 0; i < 2; i++) {
+    for (int j = 0; j < 3; j++) {
+        scanf("%d", &matrix[i][j]);
+    }
+}
+
+Accessing 2D Array Elements:
+
+We use two indices:
+printf("%d", matrix[1][2]);  // Accesses element at 2nd row, 3rd column
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/c/how-to-initialize-2d-array-in-c/
+
+---
+
+Q: What are the advantages and disadvantages of 2D array?
+A: ADVANTAGES:
+1. Efficient Representation of Tabular Data
+2D arrays allow you to store and manage data in a matrix format (rows and columns).
+Ideal for representing:
+i.)Matrices
+ii.)Grids
+iii.)Tables
+iv.)Game boards (like chess, tic-tac-toe)
+
+2. Simple Data Management
+Makes handling multiple rows and columns of data easier.
+
+3. Better Code Organization
+i.)Avoids the need to create multiple single-dimensional arrays.
+ii.)Groups related data together under one variable name.
+
+4. Fast Element Access
+Like 1D arrays, 2D arrays allow direct access to any element using two indices.Access time is O(1) (constant time).
+
+5. Supports Complex Algorithms
+Useful in implementing various algorithms, such as:
+
+i.)Matrix operations (addition, multiplication, transpose)
+ii.)Image processing (pixels in grids)
+iii.)Pathfinding in 2D grids (like in games)
+iv.)Dynamic Programming (e.g., DP tables)
+
+6. Contiguous Memory Allocation
+In C, 2D arrays are stored in a row-major order, making memory access efficient and cache-friendly.
+
+7. Easier Visualization
+Data stored in a 2D array is easier to visualize as a table, which helps in debugging and understanding logic.
+
+Though there are many advantages, there are some disadvantages too:
+1. Fixed Size
+i.)Once declared, the size of a 2D array cannot be changed.
+ii.)Inefficient if the data size is dynamic or unknown at compile-time.
+iii.)May lead to wasted memory (if over-allocated) or overflow issues (if under-allocated).
+
+2. Memory Consumption
+i.)2D arrays can consume a lot of memory, especially when dealing with large matrices.
+ii.)All elements are allocated in contiguous memory blocks, which may lead to memory fragmentation.
+
+3. Lack of Flexibility
+i.)All elements in a 2D array must be of the same data type.
+ii.)You cannot easily create jagged arrays (arrays of varying column lengths) without extra handling.
+
+4. Complex Manipulations
+Inserting or deleting rows/columns requires shifting a lot of data manually.
+
+5. Complex Indexing
+Logic becomes more complex as dimensionality increases.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/applications-advantages-and-disadvantages-of-array-data-structure/
+
+---
+
+Q: Write a C code to find max and min for each column in a 2D array.
+A: here's a code to find maximum and minimum element in each column in a 2D array:
+
+#include<stdio.h>
+int main()
+{
+int rows, col, i, j, max, min;
+printf("Enter number of rows and columns respectively\n");
+scanf("%d%d",&rows,&col);
+int a[rows][col];
+for(i=0;i<rows;i++){
+printf("Enter elements in row %d:- ",i+1);
+for(j=0;j<col;j++)
+scanf("%d",&a[i][j]);
+}
+max = a[0][0];
+min = a[0][0];
+for(i=0;i<cols;i++){
+for(j=0;j<rows;j++){
+if(a[j][i]>max)
+max = a[j][i];
+if(a[j][i]<min)
+min = a[j][i];
+}
+printf("Maximum for column %d is %d and minimum is %d\n",i+1,max,min);
+max = a[0][i+1];
+min = a[0][i+1];
+}
+return 0;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/minimum-element-of-each-row-and-each-column-in-a-matrix/
+
+---
+
+Q: Write a code to show lower triangular elements of a 2D array.
+A: #include<stdio.h>
+int main()
+{
+int rows, col, i, j;
+printf("Enter number of rows and columns respectively\n");
+scanf("%d%d",&rows,&col);
+int a[rows][col];
+for(i=0;i<rows;i++){
+printf("Enter elements in row %d:- ",i+1);
+for(j=0;j<col;j++)
+scanf("%d",&a[i][j]);
+}
+for(i=0;i<rows;i++){
+for(j=0;j<cols;j++){
+if(i>=j)
+printf("%d ",a[i]);
+else
+printf(" ");
+}
+printf("\n");
+}
+return 0;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/program-print-lower-triangular-upper-triangular-matrix-array/
+
+---
+
+Q: Write a C code to find max and min for each row in a 2D array.
+A: here's a code to find maximum and minimum element in each row in a 2D array:
+
+#include<stdio.h>
+int main()
+{
+int rows, col, i, j, max, min;
+printf("Enter number of rows and columns respectively\n");
+scanf("%d%d",&rows,&col);
+int a[rows][col];
+for(i=0;i<rows;i++){
+printf("Enter elements in row %d:- ",i+1);
+for(j=0;j<col;j++)
+scanf("%d",&a[i][j]);
+}
+max = a[0][0];
+min = a[0][0];
+for(i=0;i<rows;i++){
+for(j=0;j<col;j++){
+if(a[i][j]>max)
+max = a[i][j];
+if(a[i][j]<min)
+min = a[i][j];
+}
+printf("Maximum for row %d is %d and minimum is %d\n",i+1,max,min);
+max = a[i+1][0];
+min = a[i+1][0];
+}
+return 0;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/minimum-element-of-each-row-and-each-column-in-a-matrix/
+
+---
+
+Q: Write a code to sort a particular column of a 2D array.
+A: #include<stdio.h>
+int main()
+{
+int rows, col, i, j, index, t;
+printf("Enter number of rows and columns respectively\n");
+scanf("%d%d",&rows,&col);
+int a[rows][col];
+for(i=0;i<rows;i++){
+printf("Enter elements in row %d:- ",i+1);
+for(j=0;j<col;j++)
+scanf("%d",&a[i][j]);
+}
+printf("Enter index of the column to be sorted\n");
+scanf("%d",&index);
+for(i=0;i<rows-1;i++){
+for(j=i+1;j<rows;j++){
+if(a[i][index]>a[j][index])
+{
+t = a[i][index];
+a[i][index] = a[j][index];
+a[j][index] = t;
+}
+}
+}
+printf("Array after sorting\n");
+for(i=0;i<rows;i++){
+for(j=0;j<col;j++)
+printf("%d ",a[i][j]);
+printf("\n");
+}
+return 0;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/java/sorting-2d-array-according-values-given-column-java/
+
+---
+
+Q: Input a particular row or column and, reverse it from a particular index.
+A: #include <stdio.h>
+
+int main() {
+    int rows, cols;
+    printf("Enter number of rows and columns: ");
+    scanf("%d %d", &rows, &cols);
+
+    int arr[rows][cols];
+    printf("Enter elements of the matrix:\n");
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            scanf("%d", &arr[i][j]);
+        }
+    }
+
+    int choice;
+    printf("\n1. Reverse a Row\n2. Reverse a Column\nEnter your choice: ");
+    scanf("%d", &choice);
+
+    if (choice == 1) {
+        int row, index;
+        printf("Enter the row number (0 to %d): ", rows - 1);
+        scanf("%d", &row);
+        printf("Enter the index from where to reverse: ");
+        scanf("%d", &index);
+
+        int start = index, end = cols - 1;
+        while (start < end) {
+            int temp = arr[row][start];
+            arr[row][start] = arr[row][end];
+            arr[row][end] = temp;
+            start++;
+            end--;
+        }
+    } 
+    else if (choice == 2) {
+        int col, index;
+        printf("Enter the column number (0 to %d): ", cols - 1);
+        scanf("%d", &col);
+        printf("Enter the row index from where to reverse: ");
+        scanf("%d", &index);
+
+        int start = index, end = rows - 1;
+        while (start < end) {
+            int temp = arr[start][col];
+            arr[start][col] = arr[end][col];
+            arr[end][col] = temp;
+            start++;
+            end--;
+        }
+    } 
+    else {
+        printf("Invalid choice!\n");
+        return 0;
+    }
+
+    printf("\nModified matrix:\n");
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            printf("%d ", arr[i][j]);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/program-to-reverse-columns-in-given-2d-array-matrix/
+
+---
+
+Q: write a code to check whether a matrix is valid or not. A matrix is valid when all elements of principal and non principal diagonal are 0.
+A: #include<stdio.h>
+int main()
+{
+int rows, col, i, j;
+printf("Enter number of rows and columns respectively\n");
+scanf("%d%d",&rows,&col);
+int a[rows][col];
+for(i=0;i<rows;i++){
+printf("Enter elements in row %d:- ",i+1);
+for(j=0;j<col;j++)
+scanf("%d",&a[i][j]);
+}
+for(i=0;i<rows;i++){
+for(j=0;j<col;j++){
+if(i==j || (i+j)==col-1)
+{
+if(a[i][j]!=0)
+{
+printf("Invalid Matrix\n");
+return 0;
+}
+}
+}
+}
+printf("Valid Matrix\n");
+return 0;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/program-check-diagonal-matrix-scalar-matrix/
+
+---
+
+Q: Given an array nums of positive integers. Your task is to select some subset of nums, multiply each element by an integer and add all these numbers. The array is said to be good if you can obtain a sum of 1 from the array by any possible subset and multiplicand.
+
+Return True if the array is good otherwise return False. Make a function
+A: int gcd(int a,int b)
+{
+    int min,i;
+    if(a<b)
+    min =a;
+    else
+    min=b;
+    for(i=min;i>=2;i--){
+        if(a%i==0 && b%i==0)
+        return i;
+    }
+    return 1;
+}
+
+bool isGoodArray(int* nums, int numsSize) {
+    int curr = nums[0];
+
+    for (int i = 1; i < numsSize; i++) {
+        curr = gcd(curr, nums[i]);
+        if (curr == 1) {
+            return true; 
+        }
+    }
+
+    return curr == 1;
+}
+For more information, you can refer to the following link:
+https://leetcode.com/problems/check-if-it-is-a-good-array/description/
+
+---
+
+Q: What is a string? How is it different from an array?
+A: A string is essentially a character array ending with a null character ('\0').
+
+Example:
+char str[] = "hello";
+
+
+This creates a character array:
+
+['h', 'e', 'l', 'l', 'o', '\0']
+
+The '\0' null character marks the end of the string. Without '\0', C doesn’t know where the string ends — it's just an array of characters ending with'\0'.
+
+SUMMARY:
+->In C, all strings are character arrays, but not all character arrays are strings.
+->Strings must be null-terminated.
+->Arrays can hold any data type, and don’t require a terminator.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/c/strings-in-c/
+
+---
+Q: Inbuilt functions for working with string
+A: NOTE: We have to provide <string.h> header file.
+Inbuilt functions:
+1. String Length and Copy:
+i.)Function - strlen(str), Description - Returns the length of the string (excluding \0) ,	Example - strlen("hello") → Output: 5
+ii.)Function - strcpy(dest, src), Description - Copies src into dest, Example -	strcpy(a, b);
+iii.)Function - strncpy(dest, src, n), Description - Copies first n characters from src, Example - strncpy(a, b, 3);
+
+2. String Concatenation
+    Function	               Description	          Example
+strcat(dest, src)	Appends src to end of dest	strcat(a, b);
+strncat(dest, src, n)	Appends first n chars of src	strncat(a, b, 2);
+
+3. String Comparison
+   Function	                Description	                       Example
+strcmp(s1, s2)	        Compares two strings (0 if equal)	strcmp("a", "b") → < 0
+strncmp(s1, s2, n)	Compares first n characters	        strncmp("ab", "ac", 1) → 0
+
+4. Search in String
+  Function	               Description	                      Example
+strchr(s, ch)	       Finds first occurrence of character ch	strchr("hello", 'l') → "llo"
+strrchr(s, ch)	       Finds last occurrence of ch	        strrchr("hello", 'l') → "lo"
+strstr(hay, needle)    Finds first occurrence of substring	strstr("hello", "lo") → "lo"
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/c/string-functions-in-c/
+
+---
+
+Q: Write a function to reverse a string.
+A: void rev(char s[])
+{
+int l = strlen(s);
+int i;
+char t;
+for(i=0;i<l/2;i++){
+t = a[i];
+a[i] = a[l-i-1];
+a[l-i-1] = t;
+}
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/reverse-a-string/
+
+---
+
+Q: Write a function to input a character and check the frequency of that character in a string.
+A: int check_freq(char str[], char c)
+{
+int i, count = 0;
+for(i=0;str[i]!='\0';i++){
+if(str[i] == c)
+count++;
+}
+return count;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/c-program-to-find-the-frequency-of-characters-in-a-string/
+
+---
+
+Q: Make a function to count alphabets, digits and special symbol in a string.
+A: void count(char s[])
+{
+int i,a=0,d=0,sp=0;
+for(i=0;s[i]!='\0';i++){
+if(s[i]>='A' && s[i]<='Z' || s[i]>='a' && s[i]<='z')
+a++;
+else if(s[i]>='0' && s[i]<='9')
+d++;
+else
+sp++;
+}
+printf("Number of alphabets - %d\nNumber of digits - %d\nNumber of special characters - %d\n",a,d,sp);
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/program-count-vowels-consonant-digits-special-characters-string/
+
+---
+Q: Write a function to count vowels and consonants in a string.
+A: void count(char s[])
+{
+int i,v=0,c=0;
+for(i=0;s[i]!='\0';i++){
+if(s[i]>='A' && s[i]<='Z' || s[i]>='a' && s[i]<='z')
+{
+if(s[i] == 'A' || s[i] == 'a' || s[i] == 'E' || s[i] == 'e' || s[i] == 'I' || s[i] == 'i' || s[i] == 'O' || s[i] == 'o' || s[i] == 'U' || s[i] == 'u')
+v++;
+else
+c++;
+}
+}
+printf("Number of vowels - %d\nNumber of consonants - %d\n",v,c);
+}
+
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/program-count-vowels-consonant-digits-special-characters-string/
+
+---
+
+Q: Write a function to count how many words start with a particular character.
+A: int count(char s[], char c)
+{
+int i, co=0;
+if(strcmp(s[0],c)==0)
+co++;
+for(i=1;s[i]!='\0';i++){
+if(s[i] == ' ')
+{
+if(strcmp(s[i+1],c)==0)
+co++;
+}
+}
+return co;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/count-words-in-a-given-string/
+
+---
+
+Q: Write a function to return length of longest word present in a string.
+A: int length(char s[])
+{
+int i,l,c=0,max=0;
+l = strlen(s);
+s[l] = ' ';
+for(i=0;i<=l;i++){
+if(a[i]!=' ')
+c++;
+else
+{
+if(max<c)
+max = c;
+c = 0;
+}
+}
+return max;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/program-display-number-characters-longest-word-sentence/
+
+---
+
+Q: What is a linked list
+A: A linked list is a linear data structure where each element (called a node) contains two parts: data and a pointer (or reference) to the next node in the sequence. Unlike arrays, linked lists do not store elements in contiguous memory locations.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/linked-list-data-structure/
+
+---
+
+Q: Advantages of linked list
+A:
+
+1. Dynamic size – can grow or shrink during runtime.
+
+2. Efficient insertion and deletion – especially at the beginning or middle.
+
+3. No need to define initial size like in arrays.
+
+4. Memory is allocated as needed.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/advantages-and-disadvantages-of-linked-list/
+
+---
+
+Q: Disadvantages of linked list
+A:
+
+1. No direct access to elements (no indexing).
+
+2. More memory usage due to storage of pointers.
+
+3. Slower traversal compared to arrays.
+
+4. More complex to implement and debug.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/advantages-and-disadvantages-of-linked-list/
+
+---
+
+Q: How is linked list different from array
+A:
+
+Memory Allocation: Arrays use contiguous memory; linked lists use dynamic memory.
+
+Access Time: Arrays allow constant-time access using index; linked lists require traversal.
+
+Size: Arrays have fixed size; linked lists can grow/shrink dynamically.
+
+Insert/Delete: Inserting/deleting in arrays is expensive; in linked lists, it’s efficient.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/linked-list-vs-array/
+
+---
+Q: Types of Linked List
+A:
+
+Singly Linked List (SLL): Each node points to the next node only.
+
+Doubly Linked List (DLL): Each node points to both next and previous nodes.
+
+Circular Linked List: Last node connects back to the first node. Can be singly or doubly circular.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/linked-list-data-structure/
+
+---
+Q: Insertion at Beginning in a SLL
+A:
+Steps to insert at the beginning:
+
+1. Create a new node.
+
+2. Set its next pointer to the current head.
+
+3. Update the head to point to the new node.
+
+Code (C):
+
+void insertAtBeginning(struct Node** head, int data) {
+    struct Node* newNode = malloc(sizeof(struct Node));
+    newNode->data = data;
+    newNode->next = *head;
+    *head = newNode;
+}
+where newnode is 
+struct node* newnode(int val)
+{
+struct node* temp = (struct node*)malloc(sizeof(struct node*));
+temp->data = val;
+temp->next = NULL;
+return temp;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/insert-a-node-at-front-beginning-of-a-linked-list/
+
+---
+
+Q: Insertion at end in SLL
+A:
+Steps to insert at the end:
+
+1. Create a new node and set its next to NULL.
+
+2. Traverse to the last node.
+
+3. Set the last node’s next to the new node.
+
+Code (C):
+
+void insertAtEnd(struct Node** head, int data) {
+    struct Node* newNode = malloc(sizeof(struct Node));
+    newNode->data = data;
+    newNode->next = NULL;
+
+    if (*head == NULL) {
+        *head = newNode;
+        return;
+    }
+
+    struct Node* temp = *head;
+    while (temp->next != NULL)
+        temp = temp->next;
+
+    temp->next = newNode;
+}
+where newnode is 
+struct node* newnode(int val)
+{
+struct node* temp = (struct node*)malloc(sizeof(struct node*));
+temp->data = val;
+temp->next = NULL;
+return temp;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/insert-node-at-the-end-of-a-linked-list/
+
+---
+
+Q: Print a Singly Linked list
+A:
+To print a linked list, traverse from head to NULL, printing each node’s data.
+
+Code (C):
+
+void printList(struct Node* head) {
+    while (head != NULL) {
+        printf("%d -> ", head->data);
+        head = head->next;
+    }
+    printf("NULL\n");
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/singly-linked-list-tutorial/
+
+---
+
+Q: Insert a node at a specified index
+A:
+Steps:
+
+1. Create a new node.
+
+2. Traverse to the node before the desired index.
+
+3. Point new node's next to the next node.
+
+4.Update previous node's next to the new node.
+
+Code (C):
+
+void insertAtIndex(struct Node** head, int index, int data) {
+    struct Node* newNode = malloc(sizeof(struct Node));
+    newNode->data = data;
+    
+    if (index == 0) {
+        newNode->next = *head;
+        *head = newNode;
+        return;
+    }
+
+    struct Node* temp = *head;
+    for (int i = 0; i < index - 1 && temp != NULL; i++)
+        temp = temp->next;
+
+    if (temp == NULL) return;
+
+    newNode->next = temp->next;
+    temp->next = newNode;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/c/linked-list-in-c/
+
+---
+
+Q: Delete from beginning
+A:
+
+1. Store the current head in a temp pointer.
+
+2. Move head to the next node.
+
+3. Free the old head.
+
+Code (C):
+
+void deleteFromBeginning(struct Node** head) {
+    if (*head == NULL) return;
+
+    struct Node* temp = *head;
+    *head = (*head)->next;
+    free(temp);
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/remove-first-node-of-the-linked-list/
+
+---
+
+Q: Delete a node with value k in a doubly linked list
+A:
+
+1. Traverse to the node with value k.
+
+2. Update prev->next and next->prev pointers.
+
+3. Free the node.
+
+Code (C):
+
+void deleteNodeWithValue(struct DNode** head, int k) {
+    struct DNode* temp = *head;
+
+    while (temp && temp->data != k)
+        temp = temp->next;
+
+    if (!temp) return;
+
+    if (temp->prev) temp->prev->next = temp->next;
+    else *head = temp->next;
+
+    if (temp->next) temp->next->prev = temp->prev;
+
+    free(temp);
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/deletion-in-linked-list/
+
+---
+
+Q: Delete end node of doubly linked list
+A:
+
+1. Traverse to the last node.
+
+2. Update previous node’s next to NULL.
+
+3. Free the last node.
+
+Code (C):
+
+void deleteFromEnd(struct DNode** head) {
+    if (*head == NULL) return;
+
+    struct DNode* temp = *head;
+    while (temp->next != NULL)
+        temp = temp->next;
+
+    if (temp->prev)
+        temp->prev->next = NULL;
+    else
+        *head = NULL;
+
+    free(temp);
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/remove-last-node-of-the-linked-list/
+
+---
+
+Q: Reverse a Singly linked list iteratively
+A:
+
+1. Use three pointers: prev, current, and next.
+
+2. Traverse and reverse links.
+
+3. Update head at the end.
+
+Code (C):
+
+void reverseList(struct Node** head) {
+    struct Node* prev = NULL;
+    struct Node* current = *head;
+    struct Node* next = NULL;
+
+    while (current) {
+        next = current->next;
+        current->next = prev;
+        prev = current;
+        current = next;
+    }
+    *head = prev;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/reverse-a-linked-list/
+
+---
+
+Q: Reverse a Singly linked list recursively
+A:
+Base case: empty or single node.
+Recursively reverse rest, then adjust pointers.
+
+Code (C):
+
+struct Node* reverseRecursive(struct Node* head) {
+    if (!head || !head->next)
+        return head;
+
+    struct Node* newHead = reverseRecursive(head->next);
+    head->next->next = head;
+    head->next = NULL;
+
+    return newHead;
+}
+
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/reverse-a-linked-list/
+
+---
+
+Q: Find whether there is a cycle in a linked list or not
+A:
+Use Floyd’s Cycle Detection (Tortoise and Hare) algorithm.
+
+Code (C):
+
+int hasCycle(struct Node* head) {
+    struct Node* slow = head;
+    struct Node* fast = head;
+
+    while (fast && fast->next) {
+        slow = slow->next;
+        fast = fast->next->next;
+        if (slow == fast) return 1;
+    }
+    return 0;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/detect-loop-in-a-linked-list/
+
+---
+
+Q: How to create new node in a Circular Linked List
+A:
+
+1. Create node.
+
+2. If list is empty, point it to itself.
+
+3. Else, insert at end and adjust tail's next.
+
+Code (C):
+
+struct node* newnode(int val)
+{
+struct node* temp = (struct node*) malloc(sizeof(struct node));
+temp->data = val;
+temp->next = temp;
+return temp;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/circular-linked-list/
+
+---
+
+Q: Insert at end in a circular linked list
+A:
+
+void insertEndCircular(struct Node **head, int data) {
+    struct Node *newNode = malloc(sizeof(struct Node));
+    newNode->data = data;
+    if (*head == NULL) {
+        newNode->next = newNode;
+        *head = newNode;
+        return;
+    }
+    struct Node *temp = *head;
+    // go to last node
+    while (temp->next != *head) {
+        temp = temp->next;
+    }
+    temp->next = newNode;
+    newNode->next = *head;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/insertion-at-the-end-in-circular-linked-list/
+
+---
+Q: Insert at a specified index in a circular linked list
+A:
+
+void insertAtCircular(struct Node **head, int data, int idx) {
+    if (idx < 0) return;
+    struct Node *newNode = malloc(sizeof(struct Node));
+    newNode->data = data;
+    if (*head == NULL) {
+        // only valid if idx == 0
+        if (idx == 0) {
+            newNode->next = newNode;
+            *head = newNode;
+        } else {
+            free(newNode);
+        }
+        return;
+    }
+    if (idx == 0) {
+        // insert at head position
+        struct Node *tail = *head;
+        while (tail->next != *head) tail = tail->next;
+        newNode->next = *head;
+        tail->next = newNode;
+        *head = newNode;
+        return;
+    }
+    struct Node *cur = *head;
+    int count = 0;
+    // move to node before insertion position
+    while (count < idx - 1 && cur->next != *head) {
+        cur = cur->next;
+        count++;
+    }
+    // now cur is node after which we insert
+    newNode->next = cur->next;
+    cur->next = newNode;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/insertion-at-specific-position-in-circular-linked-list-1/
+
+---
+Q: Delete from end in a circular linked list
+A:
+
+void deleteEndCircular(struct Node **head) {
+    if (*head == NULL) return;
+    struct Node *cur = *head;
+    struct Node *prev = NULL;
+    while (cur->next != *head) {
+        prev = cur;
+        cur = cur->next;
+    }
+    // cur is last, prev is second last (if more than one node)
+    if (prev == NULL) {
+        // only one node
+        free(cur);
+        *head = NULL;
+    } else {
+        prev->next = *head;
+        free(cur);
+    }
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/deletion-circular-linked-list/
+
+---
+Q: Write a C function to check whether 2 linked lists are intersecting or not when their head pointers are given (Y‑shaped linked list)
+A:
+
+// Assume singly linked lists (not circular).  
+// Idea: measure lengths, align tails, then traverse in tandem.
+int areIntersecting(struct Node *h1, struct Node *h2) {
+    // get lengths & tails
+    struct Node *p1 = h1, *p2 = h2;
+    int len1 = 0, len2 = 0;
+    while (p1) { len1++; if (p1->next == NULL) break; p1 = p1->next; }
+    while (p2) { len2++; if (p2->next == NULL) break; p2 = p2->next; }
+    // if tails differ, no intersection
+    if (p1 != p2) return 0;
+    // reset to heads
+    p1 = h1; p2 = h2;
+    // advance the longer list
+    int diff = abs(len1 - len2);
+    if (len1 > len2) {
+        while (diff--) p1 = p1->next;
+    } else {
+        while (diff--) p2 = p2->next;
+    }
+    // now move together until find intersection
+    while (p1 && p2) {
+        if (p1 == p2) return 1;
+        p1 = p1->next;
+        p2 = p2->next;
+    }
+    return 0;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/write-a-function-to-get-the-intersection-point-of-two-linked-lists/
+
+---
+Q: Reverse a circular linked list
+A:
+
+void reverseCircular(struct Node **head) {
+    if (*head == NULL || (*head)->next == *head) return;
+    struct Node *prev = NULL, *cur = *head, *next;
+    struct Node *start = *head;
+    do {
+        next = cur->next;
+        cur->next = prev;
+        prev = cur;
+        cur = next;
+    } while (cur != start);
+    // after loop, cur == start
+    // fix the links
+    (*head)->next = prev;
+    *head = prev;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/reverse-circular-linked-list/
+
+---
+Q: Reverse a singly linked list iteratively using stack
+A:
+
+struct Node* reverseWithStack(struct Node *head) {
+    if (!head) return NULL;
+    // push nodes onto stack
+    struct Node **stk = NULL;
+    int top = 0;
+    struct Node *cur = head;
+    while (cur) {
+        stk = realloc(stk, (top+1) * sizeof(struct Node *));
+        stk[top++] = cur;
+        cur = cur->next;
+    }
+    // pop to rebuild reversed list
+    struct Node *newHead = stk[--top];
+    struct Node *p = newHead;
+    while (top > 0) {
+        p->next = stk[--top];
+        p = p->next;
+    }
+    p->next = NULL;
+    free(stk);
+    return newHead;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/reverse-a-linked-list/
+
+---
+
+Q: Let’s assume we have 1 printer in the lab and students are printing. The printer follows First Come, First Serve but if the pages are more than 10, it is moved at the end. We have document id and number of pages. Show the order.
+A:
+
+struct Job { int id; int pages; struct Job *next; };
+
+void processJobs(struct Job **queue) {
+    struct Job *front = *queue, *rear = NULL;
+    // find rear
+    for (rear = front; rear->next; rear = rear->next);
+    while (front) {
+        struct Job *j = front;
+        front = front->next;
+        j->next = NULL;
+        if (j->pages > 10) {
+            // move to end
+            rear->next = j;
+            rear = j;
+        } else {
+            // print now (i.e. handle)
+            printf("Printing doc %d, pages %d\n", j->id, j->pages);
+            free(j);
+        }
+        if (front == NULL || front->next == NULL && front->pages > 10) {
+            // avoid infinite loop: if only one remains and it will always be moved
+            // you may break or process specially
+        }
+    }
+    *queue = NULL;
+}
+
+Explanation: you dequeue, check pages >10: if yes, enqueue at rear; else, process (print). Continue until queue empties.
+
+---
+Q: Given a linked list, shift all the even values at the beginning of linked list and odd after that. The order should not be changed.
+A:
+
+struct Node* segregateEvenOdd(struct Node *head) {
+    struct Node *evenHead = NULL, *evenTail = NULL;
+    struct Node *oddHead = NULL, *oddTail = NULL;
+    struct Node *cur = head;
+    while (cur) {
+        if (cur->data % 2 == 0) {
+            if (!evenHead) evenHead = evenTail = cur;
+            else { evenTail->next = cur; evenTail = cur; }
+        } else {
+            if (!oddHead) oddHead = oddTail = cur;
+            else { oddTail->next = cur; oddTail = cur; }
+        }
+        cur = cur->next;
+    }
+    // combine
+    if (!evenHead) return oddHead;
+    evenTail->next = oddHead;
+    if (oddTail) oddTail->next = NULL;
+    return evenHead;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/segregate-even-and-odd-elements-in-a-linked-list/
+
+---
+Q: Union of 2 linked lists with no duplicate
+A:
+
+// Helper function to check if value exists in a linked list
+int isPresent(struct Node* head, int data) {
+    struct Node* temp = head;
+    while (temp) {
+        if (temp->data == data) return 1;
+        temp = temp->next;
+    }
+    return 0;
+}
+
+struct Node* unionLists(struct Node* head1, struct Node* head2) {
+    struct Node* result = NULL;
+    struct Node* tail = NULL;
+    struct Node* temp = head1;
+
+    // Add all nodes from first list to result
+    while (temp) {
+        struct Node* newNode = malloc(sizeof(struct Node));
+        newNode->data = temp->data;
+        newNode->next = NULL;
+
+        if (!result) {
+            result = tail = newNode;
+        } else {
+            tail->next = newNode;
+            tail = newNode;
+        }
+
+        temp = temp->next;
+    }
+
+    // Add unique nodes from second list
+    temp = head2;
+    while (temp) {
+        if (!isPresent(result, temp->data)) {
+            struct Node* newNode = malloc(sizeof(struct Node));
+            newNode->data = temp->data;
+            newNode->next = NULL;
+
+            tail->next = newNode;
+            tail = newNode;
+        }
+        temp = temp->next;
+    }
+
+    return result;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/union-and-intersection-of-two-linked-lists/
+
+---
+Q: Union of 2 sorted linked lists and it should also be sorted
+A:
+
+struct Node* sortedUnion(struct Node* head1, struct Node* head2) {
+    struct Node* head = NULL;  // head of new list
+    struct Node* tail = NULL;  // tail of new list
+
+    struct Node* a = head1;
+    struct Node* b = head2;
+
+    while (a && b) {
+        struct Node* newNode = malloc(sizeof(struct Node));
+        newNode->next = NULL;
+
+        if (a->data < b->data) {
+            newNode->data = a->data;
+            a = a->next;
+        } else if (b->data < a->data) {
+            newNode->data = b->data;
+            b = b->next;
+        } else {
+            // Equal values, add once and move both pointers
+            newNode->data = a->data;
+            a = a->next;
+            b = b->next;
+        }
+
+        if (!head) {
+            head = tail = newNode;  // first node
+        } else {
+            tail->next = newNode;
+            tail = newNode;
+        }
+    }
+
+    // Append remaining nodes from a
+    while (a) {
+        struct Node* newNode = malloc(sizeof(struct Node));
+        newNode->data = a->data;
+        newNode->next = NULL;
+        a = a->next;
+
+        if (!head) {
+            head = tail = newNode;
+        } else {
+            tail->next = newNode;
+            tail = newNode;
+        }
+    }
+
+    // Append remaining nodes from b
+    while (b) {
+        struct Node* newNode = malloc(sizeof(struct Node));
+        newNode->data = b->data;
+        newNode->next = NULL;
+        b = b->next;
+
+        if (!head) {
+            head = tail = newNode;
+        } else {
+            tail->next = newNode;
+            tail = newNode;
+        }
+    }
+
+    return head;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/merge-two-sorted-linked-lists/
+
+---
+Q: Print the nth node from last
+A:
+
+void printNthFromLast(struct Node *head, int n) {
+    struct Node *fast = head, *slow = head;
+    for (int i = 0; i < n; i++) {
+        if (!fast) return;  // fewer than n nodes
+        fast = fast->next;
+    }
+    while (fast) {
+        slow = slow->next;
+        fast = fast->next;
+    }
+    printf("%d\n", slow->data);
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/nth-node-from-the-end-of-a-linked-list/
+
+---
+Q: Print the nth node from beginning
+A:
+
+void printNthFromBeg(struct Node *head, int n) {
+    struct Node *cur = head;
+    for (int i = 1; i < n && cur; i++) {
+        cur = cur->next;
+    }
+    if (cur) printf("%d\n", cur->data);
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/write-a-function-to-get-nth-node-in-a-linked-list/
+
+---
+Q: Split a circular linked list into two halves
+A:
+
+void splitCircular(struct Node *head, struct Node **h1, struct Node **h2) {
+    if (!head) { *h1 = *h2 = NULL; return; }
+    struct Node *slow = head, *fast = head;
+    while (fast->next != head && fast->next->next != head) {
+        slow = slow->next;
+        fast = fast->next->next;
+    }
+    // fast either at last or second last
+    *h1 = head;
+    if (fast->next->next == head) {
+        fast = fast->next;
+    }
+    *h2 = slow->next;
+    // make two circular lists
+    fast->next = *h2;
+    slow->next = *h1;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/split-a-circular-linked-list-into-two-halves/
+
+---
+
+Q: Input a number and count the number of nodes having value more than that number
+A:
+
+int countGreater(struct Node *head, int x) {
+    int cnt = 0;
+    for (struct Node *cur = head; cur; cur = cur->next) {
+        if (cur->data > x) cnt++;
+    }
+    return cnt;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/c/linked-list-in-c/
+
+---
+Q: Calculate total number of nodes whose value is less than a key value inputted
+A:
+
+int countLess(struct Node *head, int key) {
+    int cnt = 0;
+    for (struct Node *cur = head; cur; cur = cur->next) {
+        if (cur->data < key) cnt++;
+    }
+    return cnt;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/c/linked-list-in-c/
+
+---
+
+Q: Print all duplicate nodes in a linked list
+A:
+
+void printDuplicates(struct Node *head) {
+    struct Node *p, *q;
+    for (p = head; p; p = p->next) {
+        for (q = p->next; q; q = q->next) {
+            if (p->data == q->data) {
+                printf("%d\n", p->data);
+                break;
+            }
+        }
+    }
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/count-duplicates-in-a-given-linked-list/
+
+---
+
+Q: Reverse 2nd half of a linked list
+A:
+
+struct Node* reverseSecondHalf(struct Node *head) {
+    if (!head || !head->next) return head;
+    // find middle (slow/fast)
+    struct Node *slow = head, *fast = head;
+    while (fast && fast->next) {
+        slow = slow->next;
+        fast = fast->next->next;
+    }
+    // slow is start of second half (for odd length, middle goes to second half)
+    struct Node *prev = NULL, *cur = slow, *next;
+    while (cur) {
+        next = cur->next;
+        cur->next = prev;
+        prev = cur;
+        cur = next;
+    }
+    // prev is head of reversed second half
+    // now attach first half to prev
+    struct Node *p = head;
+    while (p->next != slow) {
+        p = p->next;
+    }
+    p->next = prev;
+    return head;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/reverse-a-linked-list/
+
+---
+
+Q: Rotate a linked list
+A:
+
+struct Node* rotateRight(struct Node *head, int k) {
+    if (!head || k == 0) return head;
+    // compute length and tail
+    struct Node *tail = head;
+    int len = 1;
+    while (tail->next) { tail = tail->next; len++; }
+    k = k % len;
+    if (k == 0) return head;
+    // find new tail: (len - k - 1)th node
+    struct Node *newTail = head;
+    for (int i = 0; i < len - k - 1; i++) {
+        newTail = newTail->next;
+    }
+    struct Node *newHead = newTail->next;
+    newTail->next = NULL;
+    tail->next = head;
+    return newHead;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/rotate-a-linked-list/
+
+---
+Q: Delete middle of a linked list
+A:
+
+struct Node* deleteMiddle(struct Node *head) {
+    if (!head) return NULL;
+    if (!head->next) {
+        free(head);
+        return NULL;
+    }
+    struct Node *slow = head, *fast = head, *prev = NULL;
+    while (fast && fast->next) {
+        prev = slow;
+        slow = slow->next;
+        fast = fast->next->next;
+    }
+    // slow is middle, prev is before
+    prev->next = slow->next;
+    free(slow);
+    return head;
+}
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/dsa/delete-middle-of-linked-list/
+
+---
+Q:What is Recursion?
+A:The process in which a function calls itself directly or indirectly is called recursion and the corresponding function is called a recursive function.
+
+A recursive algorithm takes one step toward solution and then recursively call itself to further move. The algorithm stops once we reach the solution.
+Since called function may further call itself, this process might continue forever. So it is essential to provide a base case to terminate this recursion process.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/c/c-recursion/
+
+---
+Q:What is the necessary condition for recursion?
+A:Since called function may further call itself, this process might continue forever. So it is essential to provide a base case to terminate this recursion process.
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/c/c-recursion/
+
+---
+Q:What is the need of recursion?
+A:
+1.Recursion helps in logic building. Recursive thinking helps in solving complex problems by breaking them into smaller subproblems.
+2.Recursive solutions work as a basis for Dynamic Programming and Divide and Conquer algorithms.
+3.Certain problems can be solved quite easily using recursion like Towers of Hanoi (TOH), Inorder/Preorder/Postorder Tree Traversals, DFS of Graph, etc
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/c/c-recursion/
+
+---
+Q:What is base condition in recursion?
+A:A recursive program stops at a base condition. There can be more than one base conditions in a recursion. 
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/c/c-recursion/
+
+---
+Q:What is direct recursion?
+A:A function is called direct recursive if it calls itself directly during its execution. In other words, the function makes a recursive call to itself within its own body
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/c/types-of-recursion-in-c/
+
+---
+Q:What is indirect recursion?
+A:An indirect recursive function is one that calls another function, and that other function, in turn, calls the original function either directly or through other functions. This creates a chain of recursive calls involving multiple functions, as opposed to direct recursion, where a function calls itself
+For more information, you can refer to the following link:
+https://www.geeksforgeeks.org/c/types-of-recursion-in-c/
+
+---
+Q: What is trie
+A: A Trie is a tree-like data structure where each node represents a character of a string.
+It is mainly used to store words in a way that makes prefix searching extremely efficient
+
+---
+Q: What is array
+A: Array is a linear data structure that stores homogenous elements in contiguous memory
+K: 
+---

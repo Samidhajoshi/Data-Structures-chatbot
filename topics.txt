@@ -1,0 +1,20 @@
+# TopicName: prereq1,prereq2
+Arrays:Basic looping ,syntax
+array:Basic looping ,syntax
+LinkedList: Arrays
+Linked List: Arrays
+Stack: LinkedList,arrays
+Queue: LinkedList,arrays
+Trees: LinkedList
+Tree: Linked list
+BinaryTree : Trees
+AVL:Trees
+BinarySearchTree: BinaryTree
+Hashing: Arrays
+Graph: Trees,Hashing
+GraphTraversal: Graphs
+Recursion:Iterations
+String: Arrays
+StringAlgorithm: Strings
+Searching: Arrays
+Sorting: Arrays
